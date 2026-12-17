@@ -7,10 +7,10 @@ window.SITE = {
     telegram: ""               // имя пользователя без @
   },
   form: {
-    provider: "formspree",     // "formspree" или "yandex"
+    provider: "yandex",     // "formspree" или "yandex"
     endpoint: "",              // полный адрес https://formspree.io/f/...
-    yandexUrl: "",             // публичная ссылка на вашу Яндекс Форму
-    quoteField: ""             // идентификатор поля «Расчёт» в Яндекс Формах
+    yandexUrl: "https://forms.yandex.ru/u/6b239e53902902fd1b6c4a6d/",             // публичная ссылка на вашу Яндекс Форму
+    quoteField: "answer_short_text_9008996752466262"             // идентификатор поля «Расчёт» в Яндекс Формах
   },
   metrikaId: 0,                // замените 0 номером счётчика
   operator: {

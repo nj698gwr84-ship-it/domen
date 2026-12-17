@@ -163,6 +163,7 @@
     quote += '\nПредварительная стоимость — ' + money(total);
     if (form.provider === 'yandex') setYandexLink();
   }
+  let frame, refresh;
   function setYandexLink() {
     const link = $('#openForm');
     try {
@@ -170,6 +171,44 @@
       if (url.protocol !== 'https:' || !form.quoteField.trim()) throw Error();
       url.searchParams.set(form.quoteField, quote);
       link.href = url.href;
+      url.searchParams.set('iframe', '1');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.title = 'Заявка на создание сайта и продвижение';
+        frame.loading = 'lazy';
+        frame.style.cssText = 'display:block;width:100%;height:1050px;border:0;margin-top:16px;background:white;border-radius:16px';
+        refresh = document.createElement('button');
+        refresh.type = 'button';
+        refresh.className = 'btn';
+        refresh.textContent = 'Обновить расчёт в форме';
+        refresh.hidden = true;
+        const box = $('#yandex');
+        box.style.minWidth = '0';
+        box.querySelector('p').textContent = 'Проверьте расчёт и укажите удобный способ связи.';
+        link.textContent = 'Открыть в отдельной вкладке';
+        link.before(refresh, frame);
+        frame.src = url.href;
+      }
+      const update = () => {
+        frame.src = url.href;
+        refresh.hidden = true;
+        $('#yandex p').textContent = 'Проверьте расчёт и укажите удобный способ связи.';
+      };
+      if (frame.src === url.href || !frame.dataset.opened) {
+        if (frame.src !== url.href) update();
+        refresh.hidden = true;
+        $('#yandex p').textContent = 'Проверьте расчёт и укажите удобный способ связи.';
+      } else {
+        refresh.hidden = false;
+        $('#yandex p').textContent = 'Расчёт изменился. При обновлении формы введённые данные могут сброситься.';
+        refresh.onclick = update;
+      }
+      if (!frame.dataset.watched) {
+        frame.dataset.watched = '1';
+        window.addEventListener('blur', () => {
+          setTimeout(() => { if (document.activeElement === frame) frame.dataset.opened = '1'; }, 0);
+        });
+      }
       link.onclick = () => goal('contact_click');
     } catch {
       link.removeAttribute('href');
